@@ -31,7 +31,7 @@ for plugin in "${plugins[@]}"; do
   (
     cd "$plugin"
     npm ci --no-audit --no-fund
-    npx --no-install tsc --noEmit -p .
+    NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}" npx --no-install tsc --noEmit -p .
     bun test
     bb plugin types --check .
     bb plugin build .

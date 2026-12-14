@@ -42,7 +42,7 @@ Settings → Installed plugins → Large Attachments, or `bb plugin config large
 - **Reads:** the browser does not reveal where a file lives, so the bb server looks it up by name, size, and modification time: Spotlight first (macOS), then `searchFolders`, up to 4 levels deep. It reads file names and metadata, not contents. If only name and size match, that file is used.
 - **Writes:** uploaded copies under `<bb data dir>/plugins/large-attachments/uploads/`, removed after `retentionDays`. The plugin log records file names and the paths found.
 - **The agent sees:** the path in your message, and a short skill that explains how to read it. A large file read by an agent can use many tokens.
-- **Network:** nothing leaves your bb client and server. No telemetry, no external services.
+- **Network:** the plugin talks only to your own bb server. No telemetry, no external services.
 
 ## Requirements
 
@@ -56,7 +56,7 @@ Settings → Installed plugins → Large Attachments, or `bb plugin config large
 bb plugin remove large-attachments
 ```
 
-This deletes the settings and the uploaded copies. Your original files are never touched.
+This deletes the settings. Uploaded copies stay in `<bb data dir>/plugins/large-attachments/uploads/` and no longer expire, so delete that folder by hand. Your original files are never touched.
 
 ## License
 

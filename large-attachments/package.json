@@ -1,0 +1,59 @@
+{
+  "name": "bb-plugin-large-attachments",
+  "version": "0.2.0",
+  "description": "bb plugin: files over the composer attachment limit go in as their path on disk.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "sstark21",
+    "url": "https://github.com/sstark21"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sstark21/bb-plugins.git",
+    "directory": "large-attachments"
+  },
+  "keywords": [
+    "bb-plugin",
+    "attachments",
+    "composer",
+    "large-files",
+    "upload"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Large Attachments",
+    "description": "Send files over the 35 MB attachment limit as a path your agent can open, instead of getting an error.",
+    "branding": {
+      "icon": "Paperclip"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "thread-content",
+    "screenshots": [
+      "./screenshots/path-instead-of-attachment.png"
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "sonner": "^2.0.8",
+    "typescript": "^5.7.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "hono": "^4.11.9"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://getbb.app/schemas/plugins.schema.json",
+  "schemaVersion": 1,
+  "name": "sstark21-bb-plugins",
+  "plugins": [{ "name": "large-attachments", "source": "./large-attachments" }]
+}

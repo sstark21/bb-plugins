@@ -1,0 +1,45 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      BB_APP_VERSION: 0.52.0
+      GITLEAKS_VERSION: 8.30.1
+      # Personal words for the leak check, one regex per line.
+      PRIVATE_PATTERNS: ${{ secrets.PRIVATE_PATTERNS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - name: Install the bb CLI
+        run: npm install -g "bb-app@$BB_APP_VERSION"
+      - name: Install gitleaks
+        run: |
+          case "$RUNNER_OS" in Linux) os=linux ;; macOS) os=darwin ;; esac
+          case "$RUNNER_ARCH" in X64) arch=x64 ;; ARM64) arch=arm64 ;; esac
+          base="https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS_VERSION"
+          file="gitleaks_${GITLEAKS_VERSION}_${os}_${arch}.tar.gz"
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          cd "$RUNNER_TEMP/gitleaks"
+          curl -sSfLO "$base/$file"
+          curl -sSfL "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt" | grep " $file\$" | shasum -a 256 -c -
+          tar -xzf "$file" gitleaks
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      - name: Run every check
+        run: scripts/check.sh

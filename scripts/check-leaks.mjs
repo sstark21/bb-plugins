@@ -48,6 +48,18 @@ for (const file of git("ls-files", "-z").split("\0").filter(Boolean)) {
 scan("git history", git("log", "--all", "-p", "--format=commit %H%n%an <%ae>%n%cn <%ce>%n%B"), [...generic, ...personal]);
 scan("git refs", git("for-each-ref", "--format=%(refname) %(taggername) %(taggeremail) %(contents)"), [...generic, ...personal]);
 
+// A local UTC offset tells where the author is. Only the owner's commits and tags
+// are held to UTC, so contributors in other time zones still pass.
+const owner = "40345316+sstark21@users.noreply.github.com";
+const dated = [
+  git("log", "--all", "--date=raw", "--format=%h|%ae|%ad%n%h|%ce|%cd"),
+  git("for-each-ref", "--format=%(refname:short)|%(taggeremail:trim)|%(taggerdate:raw)", "refs/tags"),
+].join("\n");
+for (const line of dated.split("\n")) {
+  const [ref, email, date] = line.split("|");
+  if (email === owner && date && !date.endsWith(" +0000")) failures.push(`${ref}: owner's date is not in UTC`);
+}
+
 console.log(`Leak check: ${generic.length} generic and ${personal.length} personal patterns.`);
 if (personal.length === 0) console.log("No personal pattern list found; only generic shapes were checked.");
 if (failures.length > 0) {

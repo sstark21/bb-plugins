@@ -31,7 +31,7 @@ name=$(node -p "require('./$plugin/package.json').bb.name")
 printf '\n== Release notes: %s %s\n%s\n' "$name" "$version" "$notes"
 $dry_run && { echo "Dry run: no tag created."; exit 0; }
 
-printf '%s %s\n\n%s\n' "$name" "$version" "$notes" | git tag -a "$tag" -F - --cleanup=verbatim
+printf '%s %s\n\n%s\n' "$name" "$version" "$notes" | TZ=UTC git tag -a "$tag" -F - --cleanup=verbatim
 cat <<NEXT
 
 Tag $tag created. Publishing is public and cannot be taken back:

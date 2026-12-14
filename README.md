@@ -22,6 +22,8 @@ scripts/check.sh large-attachments            # one plugin
 scripts/release.sh large-attachments 0.2.0    # check, then create the release tag (never pushes)
 ```
 
+Commit with `TZ=UTC git commit`; the leak check rejects the owner's commits that carry a local time zone.
+
 A new plugin starts from [docs/PLUGIN_README_TEMPLATE.md](docs/PLUGIN_README_TEMPLATE.md).
 
 ## License

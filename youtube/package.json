@@ -1,0 +1,66 @@
+{
+  "name": "bb-plugin-youtube",
+  "version": "0.2.0",
+  "type": "module",
+  "keywords": [
+    "bb-plugin",
+    "youtube",
+    "transcript",
+    "summary",
+    "tasks"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "YouTube to Tasks",
+    "description": "Turn a YouTube video into tasks for your bb projects: transcript, summary with slides, ranked task candidates.",
+    "branding": {
+      "icon": "Play"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.5.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "better-sqlite3": "^13.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cron-parser": "^5.10.7",
+    "hono": "^4.13.27",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "typescript": "^5.7.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun test"
+  },
+  "description": "bb plugin: turn a YouTube video into a transcript, a summary with slides and task candidates for your bb projects.",
+  "license": "MIT",
+  "author": {
+    "name": "sstark21",
+    "url": "https://github.com/sstark21"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sstark21/bb-plugins.git",
+    "directory": "youtube"
+  },
+  "bbMarketplace": {
+    "category": "tasks-and-workflows",
+    "screenshots": [
+      "./screenshots/tasks.png",
+      "./screenshots/summary.png"
+    ]
+  }
+}

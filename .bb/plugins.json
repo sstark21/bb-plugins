@@ -5,6 +5,7 @@
   "plugins": [
     { "name": "ask-owner", "source": "./ask-owner" },
     { "name": "large-attachments", "source": "./large-attachments" },
+    { "name": "retro", "source": "./retro" },
     { "name": "youtube", "source": "./youtube" }
   ]
 }

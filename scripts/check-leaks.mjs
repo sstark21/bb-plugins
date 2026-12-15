@@ -24,8 +24,9 @@ const personal = listText
   .filter((line) => line && !line.startsWith("#"))
   .map((line) => ["private pattern", new RegExp(line, "i")]);
 
-// Cyrillic belongs only in dictionaries, Russian READMEs and skill trigger phrases.
-const cyrillicAllowed = /(^|\/)(strings\.ts|strings\.test\.ts|README\.ru\.md|SKILL\.md)$/;
+// Cyrillic belongs only in dictionaries (strings and detection word lists), Russian
+// READMEs and skill trigger phrases.
+const cyrillicAllowed = /(^|\/)((strings|words)(\.test)?\.ts|README\.ru\.md|SKILL\.md)$/;
 
 const failures = [];
 const scan = (where, text, patterns) => {

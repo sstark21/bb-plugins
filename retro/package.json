@@ -1,0 +1,63 @@
+{
+  "name": "bb-plugin-retro",
+  "version": "0.2.0",
+  "description": "bb plugin: retrospectives over bb threads that end in small instruction fixes you approve one by one.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "sstark21",
+    "url": "https://github.com/sstark21"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sstark21/bb-plugins.git",
+    "directory": "retro"
+  },
+  "keywords": [
+    "bb-plugin",
+    "retro",
+    "retrospective",
+    "agents-md",
+    "claude-md",
+    "memory"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Retro",
+    "description": "Turn repeated mistakes in your bb threads into small instruction fixes that you approve one by one.",
+    "branding": {
+      "icon": "History"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "memory-and-context",
+    "screenshots": [
+      "./screenshots/retro-page.png"
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.5.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "hono": "^4.11.9",
+    "tailwind-merge": "^3.7.3",
+    "typescript": "^5.7.0"
+  }
+}

@@ -73,7 +73,7 @@ A retro reads thread logs, and a log can hold text from a web page or an issue t
 bb plugin remove retro
 ```
 
-This deletes the stored runs, proposals, backups and unpushed retro worktrees. Edits already applied to your files stay. Branches `retro/…` stay in your repositories.
+This deletes the settings. bb 0.52 keeps the database, backups and retro worktrees in `<bb data dir>/plugins/retro/`, and a reinstall picks them up; delete that folder to erase them. Edits already applied to your files stay, and branches `retro/…` stay in your repositories.
 
 ## License
 

@@ -63,7 +63,7 @@ No `bb` command and no plugin RPC method records an answer: the card and the pag
 bb plugin remove ask-owner
 ```
 
-This deletes the settings and the stored questions and answers.
+This deletes the settings. bb 0.52 keeps the database with your questions and answers in `<bb data dir>/plugins/ask-owner/`, and a reinstall picks it up; delete that folder to erase it.
 
 ## License
 

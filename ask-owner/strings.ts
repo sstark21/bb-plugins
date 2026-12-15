@@ -19,7 +19,7 @@ const en = {
   pushTitle: (threadTitle: string) => `Decision needed: ${threadTitle}`,
   ownerOnly: "only the owner answers: in the thread card or on the Decisions page",
   reloadNotice: (id: string) =>
-    `[bb decisions] ${id}: the plugin was reloaded, the question stayed open and its card is back. Do not ask again and do not decide for the owner: the answer will arrive as a message.`,
+    `[bb decisions] ${id}: the plugin was reloaded, the question stayed open and its card is back. Do not decide for the owner. The answer will arrive as a message; calling ask_owner again with the same questions rejoins this one and returns the answer as its result.`,
   reloading: (id: string) =>
     `The Ask Owner plugin is reloading. Question ${id} stayed open, the answer will arrive as a message. Do not ask again and do not decide for the owner.`,
   unanswered: "The owner did not answer: the card was closed or it expired. Do not decide for them; in your report, list what still waits for their decision.",
@@ -78,7 +78,7 @@ const ru: Strings = {
   pushTitle: (threadTitle) => `Нужно решение: ${threadTitle}`,
   ownerOnly: "only the owner answers: in the thread card or on the «Решения» page",
   reloadNotice: (id) =>
-    `[bb decisions] ${id}: плагин перезагружался, вопрос остался открытым, карточка открыта снова. Не переспрашивай и не решай за владельца: ответ придёт сообщением.`,
+    `[bb decisions] ${id}: плагин перезагружался, вопрос остался открытым, карточка открыта снова. Не решай за владельца. Ответ придёт сообщением; повторный вызов ask_owner с теми же вопросами присоединится к этому вопросу и вернёт ответ результатом.`,
   reloading: (id) => `Плагин «Решения» перезагружается. Вопрос ${id} остался открытым, ответ придёт сообщением. Не переспрашивай и не решай за владельца.`,
   unanswered: "Владелец не ответил: карточку закрыли или истёк срок. Не решай за него; в итоге перечисли, что ждёт его решения.",
   unansweredNotice: (id) => `[bb decisions] ${id}: владелец не ответил, карточку закрыли или истёк срок. Не решай за него.`,

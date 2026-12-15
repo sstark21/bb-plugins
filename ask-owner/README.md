@@ -17,7 +17,7 @@ bb plugin install 'git:https://github.com/sstark21/bb-plugins.git@^0.2.0' --subd
 - Gives agents an `ask_owner` tool: 1–6 questions, 2–6 options each, a recommended option and why.
 - Puts the card in the thread and ends the agent's wait with your answer as the tool result. The recommendation is preselected, so accepting it is one click.
 - Keeps every open question from all projects on the **Decisions** page, with a count in the sidebar, and sends a push.
-- Keeps questions across plugin reloads and server restarts: the card comes back and the answer arrives in the thread as a message.
+- Keeps questions across plugin reloads and server restarts: the card comes back and the answer arrives in the thread as a message. An agent that asks the same questions again joins the open one instead of creating a second.
 - Takes answers only from the card and the page. An agent can withdraw its own question, never answer it.
 
 ![The Decisions page: open questions from two projects and recent answers](screenshots/decisions-page.png)

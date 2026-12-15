@@ -16,7 +16,9 @@
 // An agent may only withdraw its own question (`bb decisions withdraw`).
 //
 // A reload or a restart closes every card. The question stays open, the card is
-// opened again on load, and the answer then comes to the thread as a message.
+// opened again on load, and the answer then comes to the thread as a message. bb
+// also tells the agent that its tool call failed and to call again, so the same
+// questions asked again join the open one instead of becoming a second question.
 import { randomBytes } from "node:crypto";
 import { defineRpcContract, type BbPluginApi } from "@get-bb/plugin-sdk";
 import { z } from "zod";
@@ -106,9 +108,29 @@ export default async function askOwnerPlugin(bb: BbPluginApi) {
     (db.prepare(`SELECT data FROM decisions WHERE status = ? ORDER BY created_at DESC LIMIT ?`).all(status, limit) as { data: string }[]).map((r) => JSON.parse(r.data) as Decision);
   const changed = () => bb.realtime.publish("changed", null);
 
-  type Outcome = { answer: Answer; via: "thread" | "page" } | { withdrawn: string };
-  /** Live tool calls waiting for an answer, by decision id. `fromCard`: the owner's answer, posted by the card. */
-  const waiters = new Map<string, { resolve(o: Outcome): void; abort: AbortController; fromCard?: Answer }>();
+  /** `joined`: the asker called again, so the new call waits instead of the reopened card. */
+  type Outcome = { answer: Answer; via: "thread" | "page" } | { withdrawn: string } | { joined: true };
+  type Waiter = { resolve(o: Outcome): void; abort: AbortController; fromCard?: Answer; reopened?: boolean };
+  /** Who waits for an answer, by decision id. `fromCard`: the owner's answer, posted by the card. */
+  const waiters = new Map<string, Waiter>();
+  const waitFor = (id: string, reopened = false) => {
+    const abort = new AbortController();
+    let entry!: Waiter;
+    const outcome = new Promise<Outcome>((resolve) => waiters.set(id, (entry = { resolve, abort, reopened })));
+    /** Closes the card; the entry may already belong to a later call. */
+    const done = () => {
+      if (waiters.get(id) === entry) waiters.delete(id);
+      abort.abort();
+    };
+    return { outcome, done };
+  };
+  const sameQuestions = (a: Ask, b: Ask) => {
+    const key = (ask: Ask) => JSON.stringify(ask.questions.map((q) => [q.question, q.options.map((o) => o.label)]));
+    return key(a) === key(b);
+  };
+  /** An open question of this thread whose tool call is gone. */
+  const orphaned = (threadId: string, ask: Ask) =>
+    list("open", 100).find((d) => d.threadId === threadId && d.delivery === "tool" && (waiters.get(d.id)?.reopened ?? !waiters.has(d.id)) && sameQuestions(d.ask, ask));
 
   const create = async (threadId: string, ask: Ask, delivery: Decision["delivery"]): Promise<Decision> => {
     const bad = validateAsk(ask);
@@ -233,8 +255,7 @@ export default async function askOwnerPlugin(bb: BbPluginApi) {
 
   /** A question whose tool call is gone (reload, restart): the card again, the outcome as a message. */
   const reopen = async (d: Decision) => {
-    const abort = new AbortController();
-    const fromOutside = new Promise<Outcome>((resolve) => waiters.set(d.id, { resolve, abort }));
+    const { outcome, done } = waitFor(d.id, true);
     const say = (message: string) => bb.sdk.threads.send({ threadId: d.threadId, mode: "auto", input: [{ type: "text", text: message, mentions: [] }] });
     try {
       if (!d.notified) {
@@ -242,8 +263,8 @@ export default async function askOwnerPlugin(bb: BbPluginApi) {
         await say(text().reloadNotice(d.id)).catch((e) => bb.log.warn(`${d.id}: ${errText(e)}`));
       }
       // without a card the question is still on the Decisions page
-      const o = await Promise.race([showCard(d, Math.max(cardMs() - (Date.now() - d.createdAt), DAY)).catch(() => "kept" as const), fromOutside]);
-      if (o === "kept") return;
+      const o = await Promise.race([showCard(d, Math.max(cardMs() - (Date.now() - d.createdAt), DAY)).catch(() => "kept" as const), outcome]);
+      if (o === "kept" || (o && "joined" in o)) return;
       if (!o) {
         if (get(d.id).status === "open") {
           save({ ...get(d.id), status: "cancelled" });
@@ -259,8 +280,7 @@ export default async function askOwnerPlugin(bb: BbPluginApi) {
     } catch (cause) {
       bb.log.warn(`${d.id}: ${errText(cause)}`);
     } finally {
-      waiters.delete(d.id);
-      abort.abort();
+      done();
     }
   };
 
@@ -282,12 +302,13 @@ export default async function askOwnerPlugin(bb: BbPluginApi) {
     presentation: { label: { pending: registered.toolPending, completed: registered.toolCompleted } },
     parameters: askSchema,
     async execute(args, ctx) {
-      const d: Decision = { ...(await create(ctx.threadId, args, "tool")), card: true };
+      const open = orphaned(ctx.threadId, args);
+      if (open) waiters.get(open.id)?.resolve({ joined: true });
+      const d: Decision = { ...(open ?? (await create(ctx.threadId, args, "tool"))), card: true };
       save(d);
-      const abort = new AbortController();
-      const fromOutside = new Promise<Outcome>((resolve) => waiters.set(d.id, { resolve, abort }));
+      const { outcome, done } = waitFor(d.id);
       try {
-        const o = await Promise.race([showCard(d, cardMs()).catch(() => null), fromOutside]);
+        const o = await Promise.race([showCard(d, cardMs()).catch(() => null), outcome]);
         if (o === "kept") return text().reloading(d.id);
         if (!o) {
           if (get(d.id).status === "open") {
@@ -297,11 +318,12 @@ export default async function askOwnerPlugin(bb: BbPluginApi) {
           return { content: [{ type: "text", text: text().unanswered }] };
         }
         if ("withdrawn" in o) return o.withdrawn;
+        // only a reopened card can be joined, never a live call like this one
+        if ("joined" in o) return text().reloading(d.id);
         settle(get(d.id), o.answer, o.via);
-        return answerText(text(), args, o.answer);
+        return answerText(text(), d.ask, o.answer);
       } finally {
-        waiters.delete(d.id);
-        abort.abort();
+        done();
       }
     },
   });

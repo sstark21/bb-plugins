@@ -131,7 +131,7 @@ describe("a plugin reload keeps every question", () => {
     expect(await call.promise).toContain("stayed open");
     expect((await after.get(id)).status).toBe("open");
     expect(after.forms.map((f) => f.open)).toEqual([true]);
-    expect(after.messages[0]!.text).toContain("Do not ask again");
+    expect(after.messages[0]!.text).toContain("Do not decide for the owner");
     expect((await after.post("answer", { id, answer: yes, card: true })).status).toBe(200);
     after.forms[0]!.submit(yes);
     await after.tick();
@@ -158,6 +158,48 @@ describe("a plugin reload keeps every question", () => {
     expect((await third.get(id)).status).toBe("open");
     expect(third.forms.length).toBe(1);
     expect(third.messages).toEqual([]);
+  });
+});
+
+describe("the agent calls ask_owner again after a reload", () => {
+  const reloaded = async () => {
+    const before = await harness();
+    const { id } = await before.ask();
+    await before.dispose();
+    const after = await harness({ db: before.db, settings: { push: "on" } });
+    await after.tick();
+    return { id, after };
+  };
+  const questions = (question: string) => ({ questions: [{ question, options: [{ label: "Apply abc" }, { label: "Do not apply" }], recommended: 1 }] });
+
+  test("the same questions join the open one: no second question, push or card", async () => {
+    const { id, after } = await reloaded();
+    const result = after.tool().execute(questions("TEST: apply the change?"), { threadId: "thr_child" });
+    await after.tick();
+    expect((await after.rpc().list!(null)).open.map((d: { id: string }) => d.id)).toEqual([id]);
+    expect(after.pushes).toEqual([]);
+    expect(after.forms.map((f) => f.open)).toEqual([false, true]);
+    await after.post("answer", { id, answer: yes });
+    expect(await result).toContain("option 1");
+    expect(await after.get(id)).toMatchObject({ status: "answered" });
+    // only the reload notice: the answer came as the tool result
+    expect(after.messages.length).toBe(1);
+  });
+
+  test("other questions, or another thread, are new ones", async () => {
+    const { after } = await reloaded();
+    void after.tool().execute(questions("TEST: something else?"), { threadId: "thr_child" });
+    void after.tool().execute(questions("TEST: apply the change?"), { threadId: "thr_other" });
+    await after.tick();
+    expect((await after.rpc().list!(null)).open.length).toBe(3);
+    await after.dispose();
+  });
+
+  test("a question a live call already waits on is not joined", async () => {
+    const h = await harness();
+    await h.ask();
+    await h.ask();
+    expect((await h.rpc().list!(null)).open.length).toBe(2);
   });
 });
 

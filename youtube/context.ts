@@ -35,7 +35,10 @@ async function skills(dir: string): Promise<string[]> {
  * plugins and skills, so that it does not propose what is already there.
  */
 export async function buildContext(projects: Project[], plugins: PluginDir[], shareRules: boolean, home = homedir()): Promise<string> {
-  if (!shareRules) return `# The owner's projects\n\n${projects.map((p) => `- ${p.name}`).join("\n")}\n`;
+  if (!shareRules) {
+    const names = projects.map((p) => `- ${p.name}`).join("\n");
+    return `# The owner's projects\n\nOnly the names are known: the owner did not share what the projects contain or already have. Propose what an actively developed software project would gain from, and start "what" with checking that it is not already there.\n\n${names}\n`;
+  }
   const parts = ["# What the owner already has", "## General agent rules", await head(join(home, ".bb/AGENTS.md"), 3000)];
   for (const p of projects) {
     if (!p.path) continue;

@@ -191,7 +191,7 @@ const en = {
     setupProjects: "Projects",
     shareRules: "Send project rules to the model",
     shareRulesHint:
-      "Adds the start of ~/.bb/AGENTS.md, of each chosen project's AGENTS.md or CLAUDE.md, and the names of your local plugins and skills to the task run, so it does not propose what you already have.",
+      "Adds the start of ~/.bb/AGENTS.md, of each chosen project's AGENTS.md or CLAUDE.md, and the names of your local plugins and skills to the task run. Without it the model knows only the project names, so tasks are generic and may repeat what you already have.",
     save: "Save",
     editProjects: "Task projects",
     noProjects: "There are no projects in bb yet.",
@@ -377,7 +377,7 @@ const ru: Strings = {
     setupProjects: "Проекты",
     shareRules: "Передавать модели правила проектов",
     shareRulesHint:
-      "В прогон задач добавляются начало ~/.bb/AGENTS.md, начало AGENTS.md или CLAUDE.md выбранных проектов и названия ваших локальных плагинов и скиллов, чтобы не предлагать то, что уже есть.",
+      "В прогон задач добавляются начало ~/.bb/AGENTS.md, начало AGENTS.md или CLAUDE.md выбранных проектов и названия ваших локальных плагинов и скиллов. Без этого модель знает только имена проектов: задачи получаются общими и могут повторять уже сделанное.",
     save: "Сохранить",
     editProjects: "Проекты для задач",
     noProjects: "В bb пока нет проектов.",

@@ -27,6 +27,6 @@ Read the transcript or summary from the file path the command prints and answer 
 
 With task projects chosen, each new summary gets one model run that adds task candidates, once per video. No new tasks is a normal result.
 
-Taking, rejecting and restoring a task, and choosing the projects, are the owner's buttons on the YouTube page in bb. Point the user there; there is no command for it.
+Taking, rejecting and restoring a task are the owner's buttons on the YouTube page in bb. Point the user there; there is no command for it. The projects are chosen there too; change the `taskProjects` setting only when the user asks.
 
 Settings: `bb plugin config youtube set <key> <value>` — `focus`, `language`, `summaryModel`, `taskProjects`, `tasksThread`, `whisperModel`. Token use: `bb plugin logs youtube` (lines `summary <id>: … total=…` and `tasks <key>: … total=…`).

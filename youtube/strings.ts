@@ -187,7 +187,7 @@ const en = {
 
     setupTitle: "Turn videos into tasks",
     setupText:
-      "Choose the projects that get task candidates. Each new summary then costs one extra model run that proposes tasks for them.",
+      "Choose the projects that get task candidates. Each summary then costs one extra model run that proposes tasks for them, including summaries made since you installed the plugin.",
     setupProjects: "Projects",
     shareRules: "Send project rules to the model",
     shareRulesHint:
@@ -373,7 +373,7 @@ const ru: Strings = {
     empty: "Здесь пусто.",
 
     setupTitle: "Задачи из видео",
-    setupText: "Выберите проекты, которым предлагать задачи. Тогда на каждую новую сводку уходит ещё один прогон модели, который придумывает для них задачи.",
+    setupText: "Выберите проекты, которым предлагать задачи. Тогда на каждую сводку уходит ещё один прогон модели, который придумывает для них задачи, включая сводки, сделанные после установки плагина.",
     setupProjects: "Проекты",
     shareRules: "Передавать модели правила проектов",
     shareRulesHint:

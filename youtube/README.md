@@ -53,7 +53,7 @@ Then open the **YouTube** page in bb, choose the projects on the **Tasks** tab a
 - **The agent sees:** the skill `youtube` (its description costs about 120 tokens in every session) and the `bb youtube` command. A taken task arrives as a message; a new thread starts working on it at once, with the project's default provider, model and permission mode. No agent tools are added.
 - **Network:** YouTube (through yt-dlp, and thumbnails in your browser), PyPI (first run and `bb youtube setup --upgrade`), Hugging Face (only for `setup --model`), and Anthropic through Claude Code.
 - **Untrusted text:** the runs that read video text can only read their own temporary folder. Still, a task is written by a model from a stranger's video: read it before you take it.
-- **Owner-only actions:** taking, rejecting, restoring and choosing projects work only from the page. The server refuses requests without the browser's `Origin`; this is not proof against a local program that forges browser headers.
+- **Owner-only actions:** taking, rejecting and restoring a task work only from the page. The server refuses requests without the browser's `Origin`; this is not proof against a local program that forges browser headers. Settings, the task projects among them, can also be changed with `bb plugin config`, like any plugin's.
 
 ## Requirements
 

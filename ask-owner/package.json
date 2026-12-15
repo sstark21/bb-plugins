@@ -1,0 +1,60 @@
+{
+  "name": "bb-plugin-ask-owner",
+  "version": "0.2.0",
+  "description": "bb plugin: agents ask the owner for decisions with a recommendation, answered from the thread or one queue.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "sstark21",
+    "url": "https://github.com/sstark21"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sstark21/bb-plugins.git",
+    "directory": "ask-owner"
+  },
+  "keywords": [
+    "bb-plugin",
+    "decisions",
+    "questions",
+    "approval",
+    "human-in-the-loop",
+    "inbox"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Ask Owner",
+    "description": "Agents bring you only real decisions, each with options and a recommendation, and you answer them from the thread or one queue.",
+    "branding": {
+      "icon": "Signpost"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "tasks-and-workflows",
+    "screenshots": [
+      "./screenshots/question-card.png",
+      "./screenshots/decisions-page.png"
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "hono": "^4.11.9",
+    "typescript": "^5.7.0"
+  }
+}

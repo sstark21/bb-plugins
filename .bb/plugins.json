@@ -3,6 +3,7 @@
   "schemaVersion": 1,
   "name": "sstark21-bb-plugins",
   "plugins": [
+    { "name": "ask-owner", "source": "./ask-owner" },
     { "name": "large-attachments", "source": "./large-attachments" },
     { "name": "youtube", "source": "./youtube" }
   ]
